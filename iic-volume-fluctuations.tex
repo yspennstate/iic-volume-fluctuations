@@ -1,0 +1,782 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Upper volume fluctuations of the incipient infinite cluster in high dimensions},pdfauthor={Yitzchak Shmalo}}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\con}{\leftrightarrow}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\br}[1]{\langle #1\rangle}
+\tikzset{v/.style={circle,fill=black,inner sep=1.3pt},
+  open/.style={line width=0.9pt},
+  cl/.style={line width=0.6pt,fill=black!8}}
+\input{fig_data}
+
+\title{Upper volume fluctuations of the incipient infinite cluster\\ in high dimensions}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $B(r)$ be the ball of radius $r$, in the graph distance, of the incipient infinite cluster of critical bond percolation on $\Z^d$, for nearest-neighbor bonds with $d\ge11$ and spread-out bonds with $d>8$. Its volume has growth exponent $2$. We prove that $\limsup_{r\to\infty}|B(r)|/(r^{2}\log\log r)$ is almost surely a positive finite constant, and that the probability of $|B(r)|\ge tr^{2}$ decays exponentially in $t$, with bounds on both sides. Consequently, resistance balls satisfy Assumption B(1) of Fan, Huang and Kumagai, and the random walk has $\liminf_{t\to\infty}t^{2/3}(\log\log t)^{1/3}p_t(0,0)<\infty$. The lower bounds come from trees of disjoint critical clusters. A marked cluster which preserves the sizes of smaller balls gives independence between scales.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60K35, 82B43, 60K37.
+
+\noindent\emph{Keywords.} Critical percolation, incipient infinite cluster, volume growth, resistance metric, heat kernel fluctuations.
+
+\section{Introduction}\label{sec:intro}
+
+At the critical point, Bernoulli bond percolation on $\Z^d$ in high dimensions has only finite clusters. The incipient infinite cluster (IIC) is the random infinite cluster obtained by conditioning the cluster of the origin to reach a far vertex and letting the vertex tend to infinity. Kesten \cite{Kesten} introduced it in two dimensions. In high dimensions it was constructed by van der Hofstad and J\'arai \cite{vdHJ}, and Chatterjee, Chinmay, Hanson and Sosoe \cite{CCHS} showed that the limit does not depend on the choice of the far target set.
+
+\phantomsection\label{nt:Br}The geometry of the IIC in high dimensions is tree-like. Write $B(r)$ for the set of vertices whose graph distance to the origin in the cluster is at most $r$. Kozma and Nachmias \cite{KN} proved that the simple random walk on the IIC has spectral dimension $4/3$, as conjectured by Alexander and Orbach \cite{AO}, and in the process that $|B(r)|$ is typically of order $r^2$. Cames van Batenburg \cite[Theorem 2]{CvB} showed that almost surely $\log|B(r)|/\log r\to 2$. Neither statement decides how large the fluctuations of $|B(r)|/r^2$ are. On the IIC of a critical Galton--Watson tree the ratio is not bounded: its upper fluctuations are of iterated logarithmic size, as shown by Barlow and Kumagai \cite{BK06}, with further results for heavy-tailed offspring laws by Croydon and Kumagai \cite{CK08}. Analogous facts are known on the two-dimensional uniform spanning tree \cite{BCK}, and there are related heat kernel estimates for general strongly recurrent random media \cite{KM08}. For oriented percolation in high dimensions the random walk was studied by Barlow, J\'arai, Kumagai and Slade \cite{BJKS}.
+
+Fan, Huang and Kumagai \cite{FHK} recently gave general criteria under which the heat kernel and exit times of random walks on random graphs fluctuate. Their criteria ask for upper and lower fluctuations of the volume of balls in the resistance metric, and they state as an open problem to verify them for the IIC of bond percolation on $\Z^d$, $d\ge11$ and $d=2$ \cite[Introduction and Assumptions B and C]{FHK}. We settle the upper volume fluctuations in high dimensions, which is their Assumption B(1).
+
+\subsection{Results}
+\phantomsection\label{nt:nu}Let $\nu$ denote the law of the IIC and $C(0)$ the cluster of the origin. The precise assumptions on the lattice are stated in \cref{sec:setting}. They cover nearest-neighbor percolation for $d\ge11$ and spread-out percolation for $d>8$ with a sufficiently large range.
+
+\begin{theorem}\label{thm:tails}
+There are constants $c,C>0$ such that for every $t\ge1$,
+\[
+ e^{-Ct}\le\liminf_{r\to\infty}\nu\big(|B(r)|\ge t r^2\big)
+ \le\limsup_{r\to\infty}\nu\big(|B(r)|\ge t r^2\big)\le Ce^{-ct}.
+\]
+Moreover, $\nu$-almost surely $\limsup_{r\to\infty}|B(r)|/r^2=\infty$.
+\end{theorem}
+
+\begin{theorem}\label{thm:iterated}
+\phantomsection\label{nt:lambda}There is a constant $\lambda\in(0,\infty)$ such that $\nu$-almost surely
+\[
+ \limsup_{r\to\infty}\frac{|B(r)|}{r^2\log\log r}=\lambda .
+\]
+\end{theorem}
+
+\phantomsection\label{nt:V}Logarithms are natural. The volume in \cite{FHK} is the degree volume of a resistance ball,
+$V(r)=\sum\deg(y)$, the sum over the vertices $y\in C(0)$ whose effective resistance from the origin is at most $r$.
+
+\begin{corollary}\label{cor:resistance}
+\phantomsection\label{nt:hone}$\nu$-almost surely $\limsup_{r\to\infty}V(r)/(r^2\log\log r)\ge\lambda$. In particular Assumption B(1) of \cite{FHK} holds for the IIC with volume exponent $d_f=2$ and
+\[
+ h_1(r)=\frac{\log\log(r+e)}{\log\log(1+e)}.
+\]
+\end{corollary}
+
+Let $p_t(\cdot,\cdot)$ be the heat kernel of the continuous-time simple random walk on $C(0)$ with respect to the degree measure.
+
+\begin{corollary}\label{cor:heat}
+\phantomsection\label{nt:Cstar}There is a constant $C_\star<\infty$ such that $\nu$-almost surely
+\[
+ \liminf_{t\to\infty}\,t^{2/3}(\log\log t)^{1/3}\,p_t(0,0)\le C_\star .
+\]
+In particular, $\nu$-almost surely there is no constant $c>0$ with $p_t(0,0)\ge ct^{-2/3}$ for all large $t$.
+\end{corollary}
+
+The exponent $-2/3$ of $p_t(0,0)$ is the one found in \cite[Theorem 1.1]{KN}, so the correction is genuinely logarithmic in scale. \cref{cor:heat} is the conclusion of \cite[Theorem 2.3(1)]{FHK} under their Assumption B(1); since the argument is short we include it in \cref{sec:heat}. For the extrinsic geometry of the walk on this cluster see Heydenreich, van der Hofstad and Hulshof \cite{HHH}, and for scaling limits of walks on large critical clusters see Cabezas, Croydon and Fribergh \cite{CCF}.
+
+\subsection{Method}
+The upper bounds follow from a tree expansion: the union of shortest paths to $j$ marked vertices is a tree with at most $j$ branch points, and Kozma and Nachmias's bound $\EE|B(r)|\le Cr$ for the critical cluster controls every branch. This gives $\EE_\nu|B(r)|^j\le (Cj)^j r^{2j}$.
+
+For the lower bounds we need a matching family of configurations. We take trivalent trees with $k$ branch points, place the branch points at well separated vertices, and join them by independent critical clusters conditioned to connect. In $d>8$ two such clusters are unlikely to meet unless their endpoints are close, so a conditional form of the union bound shows that all of them are simultaneously disjoint with probability at least $c^k$. A short local surgery then produces a configuration with the branch points and no other connections. Summing over balanced binary trees, the number of labelled shapes produces the factor $k!$, and shorter steps at higher levels keep every branch within graph distance $O(r)$. This gives $\EE_\nu|B(r)|^k\ge (ck)^kr^{2k}$, hence the exponential lower tail in \cref{thm:tails}.
+
+One-scale bounds do not show that large values occur along a sequence of radii. For \cref{thm:iterated} we need the same moment bound on an event $F$ which is determined by the sizes of much smaller balls. We obtain it by taking the branch of the tree next to the origin to be a \emph{marked} critical cluster conditioned on $F$. The mass of such marked clusters is comparable to $n\,\nu(F)$, and the cluster stays away from the later branch points with the same probabilities as an ordinary one. The surgery then does not change the balls that $F$ depends on. A zero-one law for events of the cluster far from the origin upgrades positive probability to probability one.
+
+Factorization of the probabilities of prescribed connections between distinct clusters in high dimensions is at the heart of the recent scaling limit work of Blanc-Renaudie and Hutchcroft \cite[Theorem 3.1]{BRH}. What is needed here in addition is control of graph distances and of the dependence on the number $k$ of branch points.
+
+\subsection{Organization}
+\cref{sec:setting} states the assumptions and the results from the literature which we use. \cref{sec:zeroone} proves the zero-one law, \cref{sec:upper} the path estimates and the upper moment bound. \cref{sec:realize,sec:balanced} construct the trees and prove \cref{thm:tails}. \cref{sec:marked,sec:iterated} introduce the marked cluster and prove \cref{thm:iterated,cor:resistance}. \cref{sec:heat} treats the heat kernel, \cref{sec:numerics} shows simulations and \cref{sec:open} lists open problems.
+
+\section{Setting and inputs}\label{sec:setting}
+
+\phantomsection\label{nt:lattice}Fix $d>8$ and a bond set on $\Z^d$ which is either the set of nearest-neighbor bonds or a spread-out set $\{\{u,v\}:0<\norm{u-v}\le\Lambda\}$, where $\norm{\cdot}$ is the maximum norm. In the nearest-neighbor case we put $\Lambda=1$. Every bond $\{u,v\}$ then has $\norm{u-v}\le\Lambda$, and every nearest-neighbor pair is a bond. Let $\PP_p$ be the law of independent bond percolation with density $p$, let $p_c$ be the critical density, and put $\PP=\PP_{p_c}$. We write $C(v)$ for the open cluster of $v$, $a\con b$ for open connection, and $D(a,b)$ for the graph distance in the open subgraph, with $D(a,b)=\infty$ if $a$ and $b$ are not connected. Then $B(r)=\{v:D(0,v)\le r\}$. Let $Q_s=\{u:\norm u\le s\}$ and $\br u=1+\norm u$, and put $\tau(u)=\PP(0\con u)$. Our standing assumption is that
+\begin{equation}\label{eq:two}
+ c\,\br u^{2-d}\le\tau(u)\le C\br u^{2-d}\qquad(u\in\Z^d).
+\end{equation}
+This holds for nearest-neighbor bonds when $d\ge11$, by Hara \cite{Hara} and Fitzner and van der Hofstad \cite{FvdH}, and for spread-out bonds with $\Lambda$ large when $d>6$, by Hara, van der Hofstad and Slade \cite{HvdHS}; see also \cite{HS90,HvdH-book}. Constants $c,C>0$ depend only on $d$ and the bond set, and may change from line to line. Since $\tau(u)\to0$, there is no percolation at $p_c$ and all clusters are finite, and $0<p_c<1$.
+
+\phantomsection\label{nt:Px}For $x\ne0$ let $\PP^x=\PP(\cdot\mid0\con x)$ and write $\EE^x$ for its expectation. Under \eqref{eq:two} the IIC law is the weak limit $\nu=\lim_{\norm x\to\infty}\PP^x$. We use the following stronger form.
+
+\phantomsection\label{nt:robust}\textbf{Robust construction} \cite[Theorem 1.1]{CCHS}. Let $F$ be a cylinder event, and for each $s$ let $U,\Phi$ be vertex sets disjoint from $Q_s$ such that $0$ is joined to some vertex of $U$ by a lattice path avoiding $\Phi$. Then $\PP(F\mid 0\con U\text{ off }\Phi)\to\nu(F)$ as $s\to\infty$, uniformly in $U$ and $\Phi$.
+
+The uniformity follows from the statement for sequences. In particular $\nu(F)=\lim_{\norm x\to\infty}\PP^x(F)$, and under $\nu$ the cluster $C(0)$ is infinite. We also use the critical first moment bound of Kozma and Nachmias \cite[Theorem 1.2(i)]{KN}, valid under the triangle condition \cite{AN}, which holds here since $\sum_u\tau(u)(\tau*\tau)(u)<\infty$ when $d>6$, by \eqref{eq:two} and \eqref{eq:conv} below:
+\begin{equation}\label{eq:critical}
+ \sum_u\tau_r(u)=\EE|B(r)|\le Cr\qquad(r\ge1),
+\end{equation}
+\phantomsection\label{nt:taur2}where $\tau_r(u)=\PP(D(0,u)\le r)$. A short proof of \eqref{eq:critical} was given by Sapozhnikov \cite{Sap}. Finally we use the inequality of van den Berg and Kesten (BK) \cite{vdBK}, which bounds the probability that increasing events occur disjointly by the product of their probabilities. Here $*$ is lattice convolution. We need the elementary estimate that for $a,b>0$ with $a+b<d$,
+\begin{equation}\label{eq:conv}
+ \sum_{u\in\Z^d}\br u^{a-d}\br{v-u}^{b-d}\le C_{a,b}\br v^{a+b-d}.
+\end{equation}
+To prove it for $v\ne0$, sum over the boxes of radius $\norm v/2$ around $0$ and $v$ by summing the near factor in shells and bounding the far one by its value at distance $\norm v$; the rest of $Q_{2\norm v}$ is bounded by counting, and the dyadic shells further out form a geometric series since $a+b<d$. The case $v=0$ is immediate.
+
+\section{An exterior zero-one law}\label{sec:zeroone}
+
+\phantomsection\label{nt:g}Let $g$ be a function on the positive integers which is eventually positive, tends to infinity and satisfies $g(r+1)/g(r)\to1$, and let $M_g=\limsup_{r\to\infty}|B(r)|/g(r)$.
+
+\begin{lemma}\label{lem:zeroone}
+For every $t\ge0$, $\nu(M_g\ge t)\in\{0,1\}$.
+\end{lemma}
+
+The idea is that $M_g$ only depends on the part of the cluster far from the origin, while the IIC forgets any fixed box when seen from far away. \cref{fig:explore} shows the exploration used in the proof.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (-1.4,-1.4) rectangle (1.4,1.4);
+\node at (-0.8,1.05) {$Q_\ell$};
+\node[v,label=below:$0$] (o) at (-0.2,-0.2) {};
+\draw[cl] plot[smooth cycle] coordinates {(1.9,0.5) (3.0,1.5) (5.0,1.2) (6.4,0.2) (5.6,-0.9) (3.4,-0.6) (2.1,-0.8)};
+\node at (4.3,0.6) {$K_x$};
+\node[v,label=right:$x$] at (5.8,0.1) {};
+\node[v] (u1) at (1.25,0.45) {};
+\node[v] (u2) at (1.25,-0.65) {};
+\draw[open] (u1) -- (2.05,0.45);
+\draw[open] (u2) -- (2.15,-0.65);
+\node at (0.75,0.45) {$U$};
+\draw[dashed,thick] (o) .. controls (0.3,0.8) and (0.8,0.7) .. (u1);
+\draw[decorate,thick] (1.4,1.9) -- (1.4,1.9);
+\end{tikzpicture}
+\caption{Exploring the cluster $K_x$ of $x$ outside the box. The bonds from $K_x$ into $Q_\ell$ end at the set $U$. After the exploration, the event $0\con x$ is the event that $0$ connects to $U$ without using $K_x$ (dashed), an event of the unexplored bonds.}
+\label{fig:explore}
+\end{figure}
+
+\begin{proof}[Proof of \cref{lem:zeroone}]
+\phantomsection\label{nt:H}Fix $\ell\ge\Lambda+1$ and let $H$ be the subgraph induced on $\Z^d\setminus Q_\ell$. For $x\in H$ explore the open cluster $K_x$ of $x$ in $H$, with all its open bonds, together with all bonds from its vertices into $Q_\ell$, and let $U$ be the endpoints in $Q_\ell$ of the open ones. Conditionally on the exploration, the bonds with no endpoint in $K_x$ keep their product law. By looking at the first vertex of an open path from $0$ to $x$ which lies in $K_x$, the event $0\con x$ is the event that $0\con U$ off $K_x$. Every point of $U$ is within distance $\Lambda$ of the boundary of $Q_\ell$, so $U$ and $K_x$ are disjoint from $Q_{\ell-\Lambda-1}$. Hence the robust construction applies: if $F$ is a cylinder event depending on bonds inside $Q_{\ell-\Lambda-1}$ and $G$ is an event of the explored graph $K_x$, then
+\begin{equation}\label{eq:ind}
+ \big|\PP^x(F\cap G)-\nu(F)\,\PP^x(G)\big|\le\epsilon_\ell(F)\,\PP^x(G),
+\end{equation}
+where $\epsilon_\ell(F)\to0$ as $\ell\to\infty$.
+
+\phantomsection\label{nt:K}Let $K$ be the union of the infinite open clusters of $H$, with their open bonds. We show that $K_x$ converges to $K$. Fix $v\in H$ and approximate the event $v\in K_x$ by the event that $v$ is joined in $H$ to the complement of $Q_m$, with $m>\norm v$. For $\norm x>m$ the two differ only if such an arm exists and $v\notin K_x$. On $0\con x$ the last exit of a path from $Q_\ell$ gives a connection in $H$ from some $y\in S_\ell$ to $x$, where $S_\ell$ is the finite set of vertices of $H$ with a neighbor in $Q_\ell$, and this connection is disjoint from the arm. By BK and \eqref{eq:two} the conditional probability of the error is at most
+\[
+ \PP(v\con \Z^d\setminus Q_m)\sum_{y\in S_\ell}\frac{\tau(x-y)}{\tau(x)}\le C_\ell\,\PP(v\con\Z^d\setminus Q_m),
+\]
+which tends to zero as $m\to\infty$. Since the arm events decrease to $\{v\in K\}$, applying this to finitely many vertices, together with their bond states and $F$, shows that the marked graph $K_x$ converges to $K$ jointly with $F$. So \eqref{eq:ind} holds with $\nu$ and $K$ in place of $\PP^x$ and $K_x$ for cylinder events $G$ of $K$, and hence for all events of $K$.
+
+Next, $K$ is connected. Let $v,v'\in H$. If both lie in $K_x$, take a simple path from $v$ to $v'$ in $H$ and a path from $x$ to it, stopped at its first vertex $u$ on it. These give three disjoint paths from $u$ to $v$, $v'$ and $x$ (\cref{fig:three}). By BK the probability of such paths with $\norm u>L$, divided by $\tau(x)$, is at most
+\[
+ \sum_{\norm u>L}\tau(v-u)\,\tau(v'-u)\,\frac{\tau(x-u)}{\tau(x)} .
+\]
+The terms with $\norm u\le q/2$ have a bounded ratio and a summable remainder since $d>4$. With $q=\norm x$, the terms with $q/2<\norm u\le 2q$ contribute at most $Cq^{4-2d}\cdot q^2/\tau(x)$, and those with $\norm u>2q$ at most $Cq^{6-2d}/\tau(x)$. Both are $O(q^{4-d})$. So this sum is small when $L$ is large, uniformly in far $x$. For $\norm u\le L$, if the path from $v$ to $v'$ leaves $Q_m$, then one of its two halves passes through a vertex $z\notin Q_m$; splitting there bounds the probability, divided by $\tau(x)$, by
+\[
+ \sum_{u\in Q_L}\frac{\tau(x-u)}{\tau(x)}\,\tau(v'-u)\sum_{z\notin Q_m}\tau(v-z)\,\tau(z-u)
+\]
+and the same with $v,v'$ exchanged, which tends to zero as $m\to\infty$ for fixed $L$. Hence under $\nu$ the probability that $v,v'\in K$ but are not joined in $H$ inside $Q_m$ tends to zero, and $K$ is connected. Since $C(0)$ is infinite and locally finite, $C(0)\setminus Q_\ell$ has an infinite component, so $K$ is that component.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\node[v,label=left:$v$] (v) at (0,0) {};
+\node[v,label=right:$v'$] (w) at (4,0.1) {};
+\node[v,label=above:$x$] (x) at (2.6,2.0) {};
+\node[v,label=below:$u$] (u) at (2,0.05) {};
+\draw[open] (v) .. controls (0.7,0.5) and (1.3,-0.4) .. (u);
+\draw[open] (u) .. controls (2.7,0.4) and (3.3,-0.3) .. (w);
+\draw[open] (u) .. controls (1.6,0.8) and (2.8,1.2) .. (x);
+\begin{scope}[xshift=7.2cm]
+\node[v,label=left:$a$] (a) at (0,0) {};
+\node[v,label=right:$b$] (b) at (4,0) {};
+\node[v,label=above:$z$] (z) at (2.2,1.8) {};
+\node[v,label=below:$u$] (u2) at (1.8,0) {};
+\draw[open] (a) .. controls (0.6,0.4) and (1.2,-0.3) .. (u2);
+\draw[open] (u2) .. controls (2.5,0.4) and (3.2,-0.4) .. (b);
+\draw[open] (u2) .. controls (1.5,0.9) and (2.6,1.1) .. (z);
+\end{scope}
+\end{tikzpicture}
+\caption{Three connected vertices are joined by three disjoint open paths from a common vertex $u$. On the left this gives the connectedness of $K$, on the right the membership bound \eqref{eq:hit}.}
+\label{fig:three}
+\end{figure}
+
+\phantomsection\label{nt:o}Finally let $o$ be the first vertex of $K$ in a fixed enumeration and $D_K$ the graph distance in $K$. Every other component of $C(0)\setminus Q_\ell$ is finite and meets $S_\ell$, so only finitely many vertices of $C(0)$ lie outside $K$. For $y\in K$ we have $D(0,y)\le D(0,o)+D_K(o,y)$, and the part of a shortest path from $0$ to $y$ after its last visit to $Q_\ell$ starts in $K\cap S_\ell$, so $D_K(o,y)\le D(0,y)+\max_{v\in K\cap S_\ell}D_K(o,v)$. Hence, with $Z^K_r$ the number of vertices of $K$ within $D_K$-distance $r$ of $o$, there are random finite $b,b'$ such that
+\[
+ Z^K_{r-b}\le|B(r)|\le Z^K_{r+b}+b'\qquad(r\ge b).
+\]
+Since $g(r\pm b)/g(r)\to1$ and $g\to\infty$, the event $\{M_g\ge t\}$ is, up to a null set, the event $\{\limsup Z^K_r/g(r)\ge t\}$ of $K$. Applying \eqref{eq:ind} to this event and letting $\ell\to\infty$ shows that $\{M_g\ge t\}$ is independent of every cylinder event, and therefore of itself.
+\end{proof}
+
+\section{Paths and upper moments}\label{sec:upper}
+
+\phantomsection\label{nt:pi}Let $a\ne b$ and let $\pi_{ab}$ be the law of the whole cluster $C(a)$, with its open bonds, under $\PP(\cdot\mid a\con b)$, and \phantomsection\label{nt:hab2}put $h_{ab}(z)=C_0\big(\br{z-a}^{4-d}+\br{z-b}^{4-d}\big)$. We need that
+\begin{align}
+ \EE\big[D(a,b)\mid a\con b\big]&\le C\br{a-b}^2,\label{eq:dist}\\
+ \pi_{ab}\big(z\in C(a)\big)&\le h_{ab}(z):=C_0\big(\br{z-a}^{4-d}+\br{z-b}^{4-d}\big).\label{eq:hit}
+\end{align}
+For \eqref{eq:dist}, every vertex on a chosen shortest path from $a$ to $b$ has disjoint open paths to $a$ and $b$, so by BK the expected number of its vertices, counted as zero off $\{a\con b\}$, is at most $(\tau*\tau)(a-b)$. Apply \eqref{eq:conv} and \eqref{eq:two}. For \eqref{eq:hit}, three connected vertices have disjoint open paths from a common vertex $u$ (\cref{fig:three}), so the unconditioned probability is at most $\sum_u\tau(a-u)\tau(b-u)\tau(z-u)$. One of $\norm{a-u},\norm{b-u}$ is at least $\norm{a-b}/2$, so that factor is at most $C\tau(a-b)$, and \eqref{eq:conv} bounds the remaining convolution. By \eqref{eq:hit} and \eqref{eq:conv}, two independent clusters with laws $\pi_{ab}$ and $\pi_{a'b'}$ intersect with probability at most
+\begin{equation}\label{eq:meet}
+ \sum_zh_{ab}(z)\,h_{a'b'}(z)\le C\sum_{u\in\{a,b\},\,u'\in\{a',b'\}}\br{u-u'}^{8-d}.
+\end{equation}
+This estimate uses $d>8$. \cref{fig:meet} illustrates it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw[cl] plot[smooth cycle] coordinates {(0,0) (1,0.7) (2.5,0.5) (3.4,1.0) (4.2,0.5) (3,-0.2) (1.4,-0.3)};
+\draw[cl,fill=black!18,fill opacity=0.6] plot[smooth cycle] coordinates {(2.8,0.8) (3.6,1.6) (5.6,1.8) (6.3,1.1) (5.2,0.7) (4.0,0.3)};
+\node[v,label=left:$a$] at (0.2,0.05) {};
+\node[v,label=below:$b$] at (3.0,0.05) {};
+\node[v,label=above:$a'$] at (3.6,1.35) {};
+\node[v,label=right:$b'$] at (6.0,1.2) {};
+\node[v,label=below right:$z$] at (3.6,0.75) {};
+\node at (1.4,0.2) {$C(a)$};
+\node at (5.0,1.25) {$C(a')$};
+\end{tikzpicture}
+\caption{Two independent conditioned clusters meet at a vertex $z$ with probability small in the distances between their endpoints when $d>8$, by \eqref{eq:meet}.}
+\label{fig:meet}
+\end{figure}
+
+\begin{lemma}\label{lem:upper}
+\phantomsection\label{nt:Enu}For all integers $j,r\ge1$, $\EE_\nu|B(r)|^j\le(Cj)^jr^{2j}$.
+\end{lemma}
+\begin{proof}
+Take $\norm x>2\Lambda r$ and suppose $0\con x$. For $y_1,\dots,y_j\in B(r)$, take the union of their paths to $0$ in one shortest path tree, and add a path from $x$ stopped on first meeting this union, at a vertex $u\in Q_{\Lambda r}$. Attaching a leaf of length zero for each of the $j+2$ labelled points, suppressing unlabelled vertices of degree two and splitting higher degrees by links of length zero gives a trivalent tree with $j+2$ labelled leaves and $j$ other nodes (\cref{fig:sptree}). The link to $x$ joins $x$ to $u$, and each of the other $2j$ links has length at most $r$, since it lies on a shortest path from $0$. By BK the link to $x$ costs at most $\tau(x-u)\le C\tau(x)$ and each other link at most its factor $\tau_r$. After dividing by $\tau(x)$, removing the leaf $x$ leaves a tree rooted at $0$, so summing over all leaves and branch positions from the leaves inwards gives at most $\big(\sum_u\tau_r(u)\big)^{2j}$. The number of labelled shapes is $(2j-1)!!\le(2j)^j$. With \eqref{eq:critical} this gives the bound for $\EE^x|B(r)|^j$, uniformly in far $x$. Since $|B(r)|^j$ is a bounded cylinder function for fixed $r$, the bound passes to $\nu$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[v,label=below:$0$] (o) at (0,0) {};
+\node[v] (b1) at (1.6,0.4) {};
+\node[v] (b2) at (3.0,1.2) {};
+\node[v,label=right:$y_1$] (y1) at (4.6,1.9) {};
+\node[v,label=right:$y_2$] (y2) at (4.6,0.8) {};
+\node[v,label=right:$y_3$] (y3) at (3.6,-0.6) {};
+\node[v,label=left:$x$] (x) at (-0.6,2.4) {};
+\node[v,label=above:$u$] (u) at (1.0,0.25) {};
+\draw[open] (o) -- (u) -- (b1) -- (b2) -- (y1);
+\draw[open] (b2) -- (y2);
+\draw[open] (b1) -- (y3);
+\draw[dashed,thick] (x) .. controls (0.2,1.6) and (0.4,0.9) .. (u);
+\end{tikzpicture}
+\caption{The tree used for the upper bound. The three marked vertices are joined to $0$ along a shortest path tree (solid); the path to the far vertex $x$ (dashed) is stopped when it meets the tree.}
+\label{fig:sptree}
+\end{figure}
+
+\section{Realizing separated branch points}\label{sec:realize}
+
+\phantomsection\label{nt:T}Let $T$ be a finite tree with $k+2$ labelled leaves and $k\ge1$ other nodes, all of degree three. Two nodes joined in $T$ form a link, and $E(T)$ is the set of links. Place the nodes at distinct lattice vertices, write $u_e,v_e$ for the vertices at the two ends of a link $e$, and call the vertices of the nodes of degree three centers. A \emph{realization} is a percolation configuration in which all these vertices are connected, every center has open degree three and its removal separates the labels into the same three groups as the removal of the node from $T$, and every link $e$ has an open path between $u_e$ and $v_e$ of length at most $A\br{u_e-v_e}^2$.
+
+\begin{lemma}\label{lem:realize}
+\phantomsection\label{nt:A}There are constants $A<\infty$ and $\beta>0$, independent of $k$, such that whenever the vertices are pairwise at distance at least $\Delta_0(k)$, a realization has probability at least $\beta^k\prod_{e\in E(T)}\tau(u_e-v_e)$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:L}At each center give its three links three distinct positive coordinate directions and draw the straight segments of length $L$ in these directions, using nearest-neighbor steps; $L$ is a large constant. The far end of each segment serves as the endpoint of its link; at a leaf the leaf itself does. Write $a_e,b_e$ for the two endpoints of $e$ and $S_e$ for its segments without the centers. The minimal distance $\Delta>4L$ between nodes will be chosen large. Endpoints at one center are at distance $L$, endpoints at different nodes at distance at least $\Delta-2L$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\node[v,label=below left:$w$] (c) at (0,0) {};
+\draw[open] (c) -- (1.3,0) node[v,label=below:$a_{e}$] (a1) {};
+\draw[open] (c) -- (0,1.3) node[v,label=left:$a_{f}$] (a2) {};
+\draw[open] (c) -- (-1.0,-0.85) node[v,label=below:$a_{g}$] (a3) {};
+\draw[cl] plot[smooth cycle] coordinates {(1.15,0.05) (2.2,0.6) (3.8,0.3) (5.0,0.75) (5.3,0.2) (4.0,-0.35) (2.4,-0.3)};
+\draw[cl] plot[smooth cycle] coordinates {(-0.1,1.2) (0.5,2.0) (1.6,2.6) (2.8,2.5) (2.6,3.0) (1.0,3.0) (-0.3,2.2)};
+\draw[cl] plot[smooth cycle] coordinates {(-0.95,-0.75) (-2.0,-0.6) (-3.4,-1.0) (-4.3,-0.6) (-4.2,-1.4) (-2.6,-1.55) (-1.3,-1.4)};
+\node at (3.4,0.05) {$J_e$};
+\node at (1.2,2.55) {$J_f$};
+\node at (-2.7,-1.1) {$J_g$};
+\node at (0.65,-0.25) {\footnotesize $L$};
+\end{tikzpicture}
+\caption{Surgery at a center $w$. The three independent clusters $J_e,J_f,J_g$ start at the ends of short straight segments. When they are disjoint and avoid the other segments, closing all other bonds along the segments makes $w$ a branch point with exactly these three branches.}
+\label{fig:center}
+\end{figure}
+
+\phantomsection\label{nt:Je}For all $2k+1$ links sample independent clusters $J_e$ with laws $\pi_{a_eb_e}$, and require:
+(i) each $J_e$ contains a path from $a_e$ to $b_e$ of length at most $A_0\br{a_e-b_e}^2$, contains no center and no vertex of $S_f$ for $f\ne e$;
+(ii) the clusters $J_e$ are pairwise disjoint.
+The probability that (i) fails for a given $e$ is at most
+\[
+ C/A_0+CL^{5-d}+CkL(\Delta-2L)^{4-d},
+\]
+\phantomsection\label{nt:Delta}where $\Delta\ge\Delta_0(k)$ is the least distance between two of the vertices.
+Indeed \eqref{eq:dist} and Markov's inequality control the length. A center of $e$ and the other segments there are at distance at least $L$ from the corresponding endpoint, so \eqref{eq:hit} gives the second term, and the other centers and segments give the last. For two links with a common node, \eqref{eq:meet} bounds the probability of intersection by $CL^{8-d}$, and for the other pairs by $C(\Delta-2L)^{8-d}$.
+
+\phantomsection\label{nt:theta}Consider the failures of (i) together with the intersections of pairs with a common node. Each involves at most two of the independent clusters, and each cluster occurs in at most five of them, so each event shares a cluster with at most eight others, and there are at most $2k+1+3k\le 6k$ of them. Put $\vartheta=1/16$. Choose $A_0$ and $L$ large independently of $k$, then $\Delta$ large, so that each has probability at most $\vartheta(1-\vartheta)^8$. Then, by induction on the number of conditions, each of these events has conditional probability at most $\vartheta$ given that any collection of the others does not occur: conditioning first on the events not sharing a cluster leaves its probability unchanged, and by the chain rule and the induction hypothesis the conditional probability of also avoiding the at most eight others is at least $(1-\vartheta)^8$. Hence all of them are avoided with probability at least $(1-\vartheta)^{6k}$. This is the conditional union bound of the Lov\'asz local lemma, see \cite{EL75}. Increasing $\Delta$ further in terms of $k$, the union bound for the remaining pairs costs at most $\tfrac12(1-\vartheta)^{6k}$. So (i) and (ii) hold with probability at least $c^k$.
+
+We move to a single configuration. For fixed finite disjoint connected graphs $W_e$, the probability that they are the clusters of the $a_e$ is at least $\prod_e\PP(C(a_e)=W_e)$, because a bond between two of them must be closed once in the joint event and twice in the product, and all other requirements agree. Summing over successful families shows that (i) and (ii) hold in one configuration with probability at least $c^k\prod_e\tau(a_e-b_e)\ge c^k\prod_e\tau(u_e-v_e)$, by \eqref{eq:two}.
+
+Finally open the segments (\cref{fig:center}), and at every segment vertex outside $\bigcup J_e$, centers included, close all other bonds. The bonds of the clusters are untouched, and a segment meets no cluster but possibly its own, so the pieces $J_e\cup S_e$ are disjoint and joined only at the centers through segment bonds. This gives a realization, with link paths of length at most $2L+A_0\br{a_e-b_e}^2\le A\br{u_e-v_e}^2$. The bonds changed lie in a deterministic set of size at most $CkL$. For every configuration of the other bonds admitting success there is an assignment on this set giving a realization, so the probability of a realization is at least $\min(p_c,1-p_c)^{CkL}$ times that of success. This changes only the constant $\beta$.
+\end{proof}
+
+\section{Balanced trees and the exponential tail}\label{sec:balanced}
+
+We now sum the realizations of \cref{lem:realize} over a family of trees large enough to produce the factor $k!$.
+
+\begin{lemma}\label{lem:lower}
+\phantomsection\label{nt:cstar}There is $c_*>0$ such that for every $k=2^m$, $m\ge0$, and all integers $r$ large in terms of $k$, $\EE_\nu|B(r)|^k\ge(c_*k)^kr^{2k}$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:tree}Take the leaves $0,x,y_1,\dots,y_k$, and a node $w$ joined to $0$, to $x$ and to the root of a complete binary tree whose leaves are $y_1,\dots,y_k$; for $k=1$ the root is $y_1$ itself (\cref{fig:binary}). There are $k$ nodes of degree three. Each complete binary tree with labelled leaves has exactly $2^{k-1}$ plane versions, so there are $k!/2^{k-1}$ distinct labelled trees; fix one version of each.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,level distance=12mm,
+  level 1/.style={sibling distance=40mm},level 2/.style={sibling distance=20mm},
+  every node/.style={v}]
+\node[label=right:$w$] (w) at (0,0) {}
+  child[grow=down] { node[label=right:{\footnotesize top, height $2$}] {}
+    child { node {} child {node[label=below:$y_1$] {}} child {node[label=below:$y_2$] {}} }
+    child { node {} child {node[label=below:$y_3$] {}} child {node[label=below:$y_4$] {}} } };
+\node[label=left:$0$] (o) at (-2.2,0.6) {};
+\node[label=right:$x$] (x) at (2.6,0.9) {};
+\draw (o) -- (w) -- (x);
+\end{tikzpicture}
+\caption{The tree for $k=4$. The node $w$ is joined to the origin, to the far vertex $x$ and to the root of a complete binary tree with $k$ labelled leaves.}
+\label{fig:binary}
+\end{figure}
+
+\phantomsection\label{nt:N}Let $N$ be a large integer and put $w$ within distance $N$ of $0$. Place the nodes of the binary tree from the top down, with $w$ as the parent of the root: a node whose height above its leaves is $h$ goes within distance $N2^{-h}$ of its parent. Require all nodes to be at distance at least $\sqrt N$ from each other, and $\norm x>10\Lambda N$. All nodes except $x$ then lie in $Q_{3N}$. There are $k2^{-h}$ nodes of height $h$ (and $w$ counts as height zero), and $\sum_{h}hk2^{-h}\le2k$, while the excluded boxes have at most $CkN^{d/2}$ vertices. So for $N$ large in terms of $k$ each labelled tree has at least $c^kN^{2kd}$ placements. \cref{fig:scales} shows why the steps shrink towards the top: the total squared length of any branch stays of order $N^2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+\node[v,label=left:$w$] (w) at (0,0) {};
+\draw[dashed] (w) circle (1.0);
+\node[v] (t) at (0.7,0.6) {};
+\draw[dashed] (t) circle (1.9);
+\node[v] (a) at (2.2,1.3) {};
+\node[v] (b) at (1.3,-0.9) {};
+\draw[dashed] (a) circle (3.0);
+\draw[dashed] (b) circle (3.0);
+\node[v,label=above:$y_1$] at (4.6,2.6) {};
+\node[v,label=above:$y_2$] at (2.0,3.9) {};
+\node[v,label=below:$y_3$] at (3.8,-1.7) {};
+\node[v,label=below:$y_4$] at (0.4,-3.4) {};
+\draw (w) -- (t) -- (a) -- (4.6,2.6);
+\draw (a) -- (2.0,3.9);
+\draw (t) -- (b) -- (3.8,-1.7);
+\draw (b) -- (0.4,-3.4);
+\end{tikzpicture}
+\caption{Placement of the binary tree. A node of height $h$ above the leaves is chosen within distance $N2^{-h}$ of its parent, so the disks grow towards the leaves. Most nodes are leaves and get the largest choice, while the few nodes near $w$ get small steps.}
+\label{fig:scales}
+\end{figure}
+
+\phantomsection\label{nt:A1}A realization has $D(0,y_i)\le A_1N^2$ for all $i$, with $A_1$ independent of $k$ and \phantomsection\label{nt:mheight}$m=\log_2k$ the height of the binary tree, since
+\[
+ A\Big[(1+N)^2+\sum_{h=0}^m(1+N2^{-h})^2\Big]\le A_1N^2 .
+\]
+The $2k$ links other than the one to $x$ have length $O(N)$, so cost at least $cN^{2-d}$ each in \cref{lem:realize}, and $\tau(x-w)\ge c\tau(x)$. Since a realization implies $0\con x$, its $\PP^x$-probability is at least $c^kN^{2k(2-d)}$.
+
+For fixed leaves $(y_1,\dots,y_k)$ these events, over different labelled trees and placements, are disjoint. In a spanning tree of the cluster take the smallest subtree containing $0,x,y_1,\dots,y_k$. By the separation property each center lies on it with degree three. A tree with at most $k+2$ leaves has at most $k$ vertices of degree three or more, so the centers are exactly the branch points of the subtree and every label is a leaf. Suppressing vertices of degree two recovers the labelled tree and the centers. Hence, for $r\ge A_1N^2$,
+\[
+ \EE^x|B(r)|^k\ge\frac{k!}{2^{k-1}}\,c^kN^{2kd}\,N^{2k(2-d)}\ge(ck)^kN^{4k}.
+\]
+Take $N=\lfloor\sqrt{r/A_1}\rfloor$ and then let $\norm x\to\infty$. Only the bounded cylinder function $|B(r)|^k$ is passed to the limit.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:tails}]
+\phantomsection\label{nt:Y}Put $Y_r=|B(r)|/r^2$. By \cref{lem:upper} and Markov's inequality, $\nu(Y_r\ge t)\le(C_1j/t)^j$, where $C_1\ge1$ is the constant of the lemma. Taking $j=\lfloor t/(2C_1)\rfloor$ for $t\ge2C_1$ and enlarging the prefactor gives the upper bound. For $k=2^m$ and $r$ large, the part of $\EE_\nu Y_r^k$ on $\{Y_r<c_*k/2\}$ is at most $(c_*k)^k/2$, so by Cauchy--Schwarz and \cref{lem:upper},
+\[
+ \nu(Y_r\ge c_*k/2)\ge\frac{(c_*k)^{2k}}{4\,\EE_\nu Y_r^{2k}}\ge e^{-Ck}.
+\]
+Choosing the least such $k$ with $c_*k/2\ge t$ gives $\liminf_r\nu(Y_r\ge t)\ge e^{-C't}$. Then $\nu(Y_r\ge t\text{ for infinitely many }r)\ge\limsup_r\nu(Y_r\ge t)>0$, so $\nu(\limsup Y_r\ge t)>0$, and \cref{lem:zeroone} with $g(r)=r^2$ makes it one. This holds for every $t$.
+\end{proof}
+
+\section{A marked cluster and a mixed moment}\label{sec:marked}
+
+\phantomsection\label{nt:Fs}Let $\mathcal F_s=\sigma(|B(0)|,\dots,|B(s)|)$. To cross a growing threshold infinitely often we need the lower moment bound on an event of $\mathcal F_s$ with $s$ much smaller than the radius. We replace the link next to the origin by a cluster of the origin with a marked vertex.
+
+\begin{lemma}\label{lem:mark}
+\phantomsection\label{nt:mass}Let $1\le s\le n/2$, $F\in\mathcal F_s$ and $\mathfrak m_n(F)=\sum_z\PP(F,D(0,z)\le n)$. Then
+\begin{equation}\label{eq:mass}
+ cn\,\nu(F)\le\mathfrak m_n(F)\le Cn .
+\end{equation}
+\phantomsection\label{nt:Qn}If $\nu(F)\ge1/2$, let $(z,W)$ have the law $\mathbb Q_{n,F}(z,W)=\PP(F,D(0,z)\le n,C(0)=W)/\mathfrak m_n(F)$. Then for every $u\in\Z^d$,
+\begin{align}
+ \mathbb Q_{n,F}(z+u\in W)+\mathbb Q_{n,F}(u\in W)&\le C\br u^{4-d},\label{eq:envelope}\\
+ \mathbb Q_{n,F}(z+u\in B(s))&\le Cs/n,\label{eq:old}
+\end{align}
+where $B(s)$ is taken in $W$. The constants do not depend on $F,s,n$.
+\end{lemma}
+
+\begin{proof}
+The upper bound in \eqref{eq:mass} is \eqref{eq:critical}. For the lower bound take $\norm x>2\Lambda n$ and $j\in[s,n]$. Explore in breadth-first order all bonds at vertices at distance less than $j$ from the origin (\cref{fig:layers}). The record determines $F$ and the layer $\{z:D(0,z)=j\}$, and the other bonds keep their product law. A shortest path from $0$ to $x$ passes through the layer, and its part after the layer uses only unexplored bonds. Hence
+\[
+ \PP(F,0\con x)\le\sum_z\PP(F,D(0,z)=j)\,\tau(x-z)\le C\tau(x)\sum_z\PP(F,D(0,z)=j),
+\]
+since $z\in Q_{\Lambda j}$. Divide by $\tau(x)$, sum over the at least $n/2$ values of $j$ and let $\norm x\to\infty$; since $F$ is a cylinder event, $\PP^x(F)\to\nu(F)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[fill=black!12] (0,0) circle (1.0);
+\draw (0,0) circle (2.0);
+\draw[dashed] (0,0) circle (2.45);
+\node[v,label=below:$0$] at (0,0) {};
+\node at (-0.3,0.55) {\small $B(s)$};
+\node at (-1.1,-1.15) {\small $B(j)$};
+\node at (-1.9,2.1) {\small $B(n)$};
+\node[v,label=above:$z$] (z) at (1.75,0.95) {};
+\node[v,label=right:$x$] (x) at (6.2,0.4) {};
+\draw[open] (0,0) .. controls (0.6,0.2) and (1.1,1.0) .. (z);
+\draw[dashed,thick] (z) .. controls (3,1.6) and (4.6,-0.4) .. (x);
+\end{tikzpicture}
+\caption{The layer argument. The sizes of $B(0),\dots,B(s)$ are determined once the ball of radius $j\ge s$ has been explored, and the connection from the layer at distance $j$ to $x$ (dashed) uses fresh bonds.}
+\label{fig:layers}
+\end{figure}
+
+For \eqref{eq:envelope} drop $F$ from the numerator. If $D(0,z)\le n$ and $z+u\in C(0)$, attach a path from $z+u$ to a shortest path from $0$ to $z$ at its first vertex $z+v$ on it. By BK and \eqref{eq:conv} the sum over $z$ and $v$ is at most
+\[
+ \sum_{z,v}\tau(v)\,\tau(u-v)\,\tau_n(z+v)\le Cn\br u^{4-d}.
+\]
+For $u\in C(0)$ attach at $v$ measured from $0$ and replace $\tau_n(z+v)$ by $\tau_n(z-v)$. Divide by \eqref{eq:mass}. Finally the numerator of \eqref{eq:old} is at most $\sum_z\tau_s(z+u)\le Cs$.
+\end{proof}
+
+\begin{lemma}\label{lem:mixed}
+\phantomsection\label{nt:kappa}There are an integer $\kappa\ge1$ and constants $b_0,\eta>0$ and $C_2<\infty$ such that the following holds. Let $k=2^m$, let $N\ge e^{C_2k}$ be an integer, $n=N^2$, $r=\kappa n$, $1\le s\le\eta n$ and $F\in\mathcal F_s$ with $\nu(F)\ge1/2$. Then
+\[
+ \EE_\nu\big[\mathbf 1_F\,|B(r)|^k\big]\ge(b_0k)^kr^{2k}.
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:e1}Use the labelled trees of \cref{lem:lower} with segments of length $L$ at the centers as in \cref{lem:realize}; at $w$ the segment towards $0$ goes in the first coordinate direction $e_1$. Fix the directions for each tree. The link $e_0$ from $0$ to $w$ is given by the marked cluster: put $w=z-Le_1$, so the segment from $w$ ends at the mark. Place the binary tree relative to $w$ with the step sizes $N2^{-h}$ and separation $\sqrt N$ as before (\cref{fig:marked}). This gives at least $c^kN^{(2k-1)d}$ choices of offsets, uniformly in the mark: there are $2k-1$ nodes, and excluded sites are negligible even at the smallest scale $N/k$ when $C_2$ is large. No separation from $0$ is required. Take $\norm x>10\Lambda(n+L)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[cl] plot[smooth cycle] coordinates {(-0.4,-0.4) (0.2,1.0) (1.6,1.0) (2.6,1.9) (3.3,1.3) (2.4,0.4) (2.7,-0.8) (1.2,-0.6) (0.4,-1.0)};
+\draw[fill=black!22] (0.3,0) circle (0.55);
+\node[v,label=below:$0$] at (0.3,0) {};
+\node[v,label=below:$z$] (z) at (2.85,1.45) {};
+\node[v,label=below right:$w$] (w) at (4.0,1.45) {};
+\draw[open] (w) -- (z);
+\draw[open,->] (w) -- (4.0,2.55) node[above] {\footnotesize to $x$};
+\draw[open] (w) -- (5.2,0.9) node[v] (t) {};
+\draw (t) -- (6.4,1.5) node[v,label=right:$y_1$] {};
+\draw (t) -- (6.1,0.0) node[v,label=right:$y_2$] {};
+\node at (1.55,0.25) {$W$};
+\node at (0.3,-0.3) {};
+\node at (-0.9,0.5) {\small $B(s)$};
+\draw[->] (-0.5,0.5) -- (0.0,0.3);
+\node at (3.45,1.7) {\footnotesize $L$};
+\end{tikzpicture}
+\caption{The mixed construction for $k=2$. The cluster $W$ of the origin, with the ball $B(s)$ on which $F$ depends, carries the mark $z$. The rest of the tree hangs from $w=z-Le_1$ and must avoid $W$; the new segment avoids $B(s)$.}
+\label{fig:marked}
+\end{figure}
+
+\phantomsection\label{nt:rho}Given $(z,W)$, sample independent clusters $J_e$ for the other $2k$ links, conditioned on their connections. Require the conditions (i) and (ii) of \cref{lem:realize}, with $W$ in the role of the cluster of $e_0$: it contains no center and no vertex of another segment, its own segment without $w$ misses $B(s)$, and it is disjoint from all $J_e$. In particular $z=0$ fails. We bound the failure probabilities, with $\rho=\sqrt N-2L\ge L$ and $C$ independent of $k,N,s,F,L$. A single link fails with probability at most
+\[
+ C/A_0+CL^{5-d}+CkL\rho^{4-d}+CLs/n .
+\]
+For the ordinary links this follows as before. For $W$, the centers and segments are fixed translates of $z$, so \eqref{eq:envelope} gives the two spatial terms, and \eqref{eq:old}, summed over the $L$ vertices of its own segment, gives the last. A pair of links with a common node intersects with probability at most $CL^{8-d}$, other pairs at most $C\rho^{8-d}$. For two ordinary links this is \eqref{eq:meet}. For a pair with $W$, condition on $(z,W)$, use \eqref{eq:hit} summed over $W$, and average: an endpoint $z+v$ contributes at most
+\[
+ C\sum_u\mathbb Q_{n,F}(z+u\in W)\br{u-v}^{4-d}\le C\br v^{8-d}
+\]
+by \eqref{eq:envelope} and \eqref{eq:conv}, and the endpoint $x$ contributes $C\br x^{8-d}$ in the same way. The endpoints near $z$ are at distance at least $L$ from it, the others at least $\rho$.
+
+Now treat $(z,W)$ together with the cluster of the link to $x$ as one random variable. In coordinates relative to $z$ each other cluster is an independent variable, independent of the first one. Each event involves at most two variables, the first variable occurs in at most ten events and each other one in at most five, so each event shares variables with at most twenty others. Take $\vartheta=1/32$, choose $L$ and $A_0$ large, then $\eta$ small, then $C_2$ large, so that all single and incident-pair events have probability at most $\vartheta(1-\vartheta)^{20}$. The induction of \cref{lem:realize} avoids all of them with probability at least $(1-\vartheta)^{6k}$, and the remaining pairs cost at most $Ck^2\rho^{8-d}\le(1-\vartheta)^{6k}/2$ when $C_2$ is large. So success has probability at least $c^k$ on average over the mark.
+
+\phantomsection\label{nt:mz}Return to the critical measure at a fixed mark $z$. Let $m_z=\PP(F,D(0,z)\le n)$ and let $\sigma_z$ be the conditional success probability, so that $\sum_zm_z\sigma_z\ge c^k\mathfrak m_n(F)\ge c^kn$. Since $F$ and $D(0,z)\le n$ are determined by the cluster of $0$, the comparison of \cref{lem:realize} shows that success holds in one configuration with probability at least $m_z\sigma_z\prod_{e\ne e_0}\tau(a_e-b_e)$. Then open the segments and close the other bonds at segment vertices outside $W\cup\bigcup J_e$, at a cost of at most $c^{-k}$. This preserves $F$: no open bond of $W$ is closed, and every newly opened bond has both ends outside the old ball $B(s)$, so a path of length at most $s$ from $0$ cannot use a first new bond. In the new configuration the labels are separated as in \cref{lem:lower}, the route from $0$ to $w$ has length at most $n+L$, and the rest of each route to a leaf has length at most $A\sum_{h=0}^m(1+N2^{-h})^2$. So every $y_i$ lies in $B(r)$ for a large constant $\kappa$. The spanning tree argument recovers the labelled tree and the centers, hence also $z=w+Le_1$, so different choices for fixed leaves are disjoint. The link to $x$ costs at least $c\tau(x)$ and the other $2k-1$ links at least $cN^{2-d}$ each. Dividing by $\tau(x)$ and summing,
+\[
+ \EE^x\big[\mathbf 1_F|B(r)|^k\big]\ge\frac{k!}{2^{k-1}}\,c^kn\,N^{(2k-1)d}N^{(2k-1)(2-d)}\ge(b_0k)^kr^{2k},
+\]
+since $n=N^2$ and $r=\kappa N^2$. Let $\norm x\to\infty$.
+\end{proof}
+
+\section{The iterated logarithm}\label{sec:iterated}
+
+\begin{proof}[Proof of \cref{thm:iterated}]
+The upper bound of \cref{thm:tails} is uniform in $r$ by \cref{lem:upper}. At the radii $2^i$ with $t=B\log i$ and $B$ large the probabilities are summable, so almost surely $|B(2^i)|\le B4^i\log i$ eventually. For $2^{i-1}\le r\le 2^i$ this gives $|B(r)|/r^2\le4B\log i$, and $\log\log r=\log i+O(1)$. So the limsup is bounded by a constant.
+
+For the lower bound apply Cauchy--Schwarz to $\mathbf 1_FY_r^k$ on $\{Y_r\ge b_0k/2\}$, with \cref{lem:mixed} and $\EE_\nu[\mathbf 1_FY_r^{2k}]\le(2C_1k)^{2k}$. This gives
+\begin{equation}\label{eq:joint}
+ \nu\big(F\cap\{Y_r\ge b_0k/2\}\big)\ge\tfrac14\Big(\frac{b_0}{2C_1}\Big)^{2k}\ge e^{-C_3k}
+\end{equation}
+\phantomsection\label{nt:Cthree}for a constant $C_3>0$. Fix an integer $J\ge2$ with $\kappa/J^2\le\eta$, put $N_i=J^i$ and $r_i=\kappa N_i^2$, and let $k_i$ be the largest power of two at most $\alpha\log i$, where $0<\alpha<1/C_3$. For large $i$, $N_i\ge e^{C_2k_i}$ and $r_{i-1}\le\eta N_i^2$. \phantomsection\label{nt:Ei}Let $E_i=\{Y_{r_i}\ge b_0k_i/2\}$, and for a large $i_0$ put $F_i=\bigcap_{i_0\le j<i}E_j^c$, which lies in $\mathcal F_{r_{i-1}}$ (\cref{fig:radii}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0) -- (13,0) node[below] {\small $\log r$};
+\foreach \x/\l in {1/r_{i_0},4/r_{i-2},7/r_{i-1},10.5/r_i} {\draw (\x,0.1) -- (\x,-0.1) node[below] {$\l$};}
+\node at (2.5,-0.45) {$\cdots$};
+\draw[line width=2pt,dashed] (1,0.35) -- (7,0.35);
+\node at (4,0.7) {\small $F_i$: no large ball up to $r_{i-1}$};
+\draw[line width=2pt] (7,0.35) -- (10.5,0.35);
+\node at (8.8,0.7) {\small fresh scale $\eta N_i^2\ge r_{i-1}$};
+\node[v,label=above right:{\small $E_i$}] at (10.5,0.35) {};
+\end{tikzpicture}
+\caption{The radii are geometric. The event $F_i$ depends only on balls of radius at most $r_{i-1}$, so \cref{lem:mixed} gives a lower bound for $E_i$ on $F_i$ that does not deteriorate with the earlier scales.}
+\label{fig:radii}
+\end{figure}
+
+If $\nu(F_i)\ge1/2$ for all $i\ge i_0$, then by \eqref{eq:joint}
+\[
+ \nu(F_i)-\nu(F_{i+1})=\nu(F_i\cap E_i)\ge i^{-C_3\alpha},
+\]
+whose sum diverges, which is impossible. So $\nu(\bigcup_{i\ge i_0}E_i)\ge1/2$ for every large $i_0$, and therefore $E_i$ occurs infinitely often with probability at least $1/2$. Since $k_i>\alpha\log i/2$ and $\log\log r_i=\log i+O(1)$, the limsup is at least $b_0\alpha/4$ with probability at least $1/2$. Apply \cref{lem:zeroone} with $g(r)=r^2\log\log r$ to all rational thresholds: the limsup is almost surely a constant $\lambda$, and $0<\lambda<\infty$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:resistance}]
+\phantomsection\label{nt:R}The effective resistance between $0$ and $y$ in $C(0)$ with unit conductances is
+$R(0,y)^{-1}=\inf\big\{\sum_{\{u,v\}}(f(u)-f(v))^2:f(0)=1,\,f(y)=0\big\}$, the sum over open bonds of $C(0)$. Cauchy--Schwarz along a shortest path gives $R(0,y)\le D(0,y)$, and every vertex of the infinite cluster has degree at least one. So $V(r)\ge|B(r)|$, and the limsup bound follows from \cref{thm:iterated}. Assumption B(1) of \cite{FHK} asks for $c_1,d_f>0$, increasing integers $r_n$ and a strictly increasing slowly varying $h_1$ with $h_1(1)=1$ such that $V(r_n)\ge c_1r_n^{d_f}h_1(r_n)$ infinitely often almost surely. The function $h_1$ in the statement has these properties and $h_1(r)\sim\log\log r/\log\log(1+e)$, so it suffices to take $d_f=2$, $r_n=n$ and $c_1<\lambda\log\log(1+e)$.
+\end{proof}
+
+\section{The heat kernel}\label{sec:heat}
+
+\phantomsection\label{nt:walk}Let $X$ be the continuous-time simple random walk on $C(0)$ which jumps at rate one to a uniformly chosen neighbor, let $\mu(y)=\deg y$ and let $p_t(x,y)=P_x(X_t=y)/\mu(y)$ be its heat kernel, where $P_x$ is the law of $X$ started at $x$ with the cluster fixed. The bound below is the usual on-diagonal estimate in resistance form; its discrete-time analogue is \cite[Proposition 2.5]{BJKS}, see also \cite{BCK05}.
+
+\begin{lemma}\label{lem:heat}
+\phantomsection\label{nt:Ar}Let $\Gamma_r$ be any finite set of vertices containing $0$ with $R(0,y)\le r$ for all $y\in \Gamma_r$. Then $p_{r\mu(\Gamma_r)}(0,0)\le2/\mu(\Gamma_r)$.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:theat}Put $t=r\mu(\Gamma_r)$, $a=p_t(0,0)$ and $f(y)=p_t(0,y)$. Since $\sum_yf(y)\mu(y)=1$, some $y\in \Gamma_r$ has $f(y)\le1/\mu(\Gamma_r)$. \phantomsection\label{nt:Eform}Write $\mathcal E(f,f)$ for the Dirichlet form $\sum(f(u)-f(v))^2$ over open bonds. By the definition of resistance, $(f(0)-f(y))^2\le R(0,y)\,\mathcal E(f,f)$. \phantomsection\label{nt:chi}By the spectral theorem for the generator, with $\chi$ the spectral measure of $\mathbf 1_{\{0\}}/\mu(0)$,
+\[
+ a=\int e^{-t\xi}\,\chi(d\xi),\qquad\mathcal E(f,f)=\int\xi e^{-2t\xi}\,\chi(d\xi)\le\frac{a}{et}.
+\]
+Hence if $a\mu(\Gamma_r)>1$, then $(a-1/\mu(\Gamma_r))^2\le ra/(et)$, and using $(a-b)^2\ge a^2/2-b^2$,
+\[
+ a^2\le\frac{2a}{e\,\mu(\Gamma_r)}+\frac{2}{\mu(\Gamma_r)^2}.
+\]
+Then $a\mu(\Gamma_r)\le e^{-1}+(e^{-2}+2)^{1/2}<2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:heat}]
+Apply \cref{lem:heat} to $\Gamma_r=B(r)$, which is allowed since $R\le D$. By \cref{thm:iterated} there are infinitely many $r$ with $|B(r)|\ge\tfrac\lambda2r^2\log\log r$. For these, $\mu(B(r))\ge|B(r)|$, and $t=r\mu(B(r))$ satisfies $\tfrac\lambda2r^3\log\log r\le t\le Cr^{d+1}$. Thus $t\to\infty$, $\log\log t\le\log\log r+C$, and $r\le\big(2t/(\lambda\log\log r)\big)^{1/3}$. Therefore
+\[
+ p_t(0,0)\le\frac{2}{\mu(B(r))}=\frac{2r}{t}\le C_\star t^{-2/3}(\log\log t)^{-1/3}.\qedhere
+\]
+\end{proof}
+
+\section{Numerical illustration}\label{sec:numerics}
+
+We simulated nearest-neighbor bond percolation on $\Z^{11}$ at $p=0.04794968373$, the threshold estimated by Mertens and Moore \cite{MM}. The cluster of the origin was explored breadth first and kept if it reached graph distance $800$, which happened for about three clusters in a thousand. From $16000$ kept clusters we recorded $|B(r)|$ for $r\le100$. Conditioning on reaching a large graph distance replaces the limit defining $\nu$; we use it only as an illustration, and nothing above depends on it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=0.62\textwidth,height=6cm,xlabel={$t$},ylabel={fraction with $|B(r)|\ge tr^2$},legend style={font=\small},xmin=0,xmax=2.6]
+\addplot[thick,dotted] coordinates {\tailA};
+\addplot[thick,dashed] coordinates {\tailB};
+\addplot[thick] coordinates {\tailC};
+\legend{$r=25$,$r=50$,$r=100$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Empirical tail of $Y_r=|B(r)|/r^2$ on a logarithmic scale. The approximately linear decay is consistent with the exponential tail of \cref{thm:tails}. Points with fewer than ten samples are not drawn.}
+\label{fig:tail}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.75\textwidth,height=6cm,xlabel={$r$},ylabel={$|B(r)|/r^2$},xmin=5,xmax=100,ymin=0,legend style={font=\small},legend pos=north east]
+\addplot[densely dotted] coordinates {\quantLo};
+\addplot[thick] coordinates {\quantMed};
+\addplot[dashed] coordinates {\quantHi};
+\addplot[dash dot,thick] coordinates {\quantTop};
+\addplot[loosely dashed,thick] coordinates {\quantMax};
+\legend{$10\%$,median,$90\%$,$99.9\%$,maximum}
+\end{axis}
+\end{tikzpicture}
+\caption{Quantiles of $|B(r)|/r^2$ over the $16000$ samples.}
+\label{fig:quant}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.75\textwidth,height=5.5cm,xlabel={$r$},ylabel={$|B(r)|/r^2$},xmin=5,xmax=100,ymin=0]
+\addplot[black] coordinates {\pathA};
+\addplot[dashed] coordinates {\pathB};
+\addplot[dotted,thick] coordinates {\pathC};
+\addplot[dash dot] coordinates {\pathD};
+\addplot[loosely dashed,thick] coordinates {\pathE};
+\end{axis}
+\end{tikzpicture}
+\caption{The ratio $|B(r)|/r^2$ for the first five kept clusters of the first run, as a function of $r$.}
+\label{fig:paths}
+\end{figure}
+
+Over the $16000$ samples the means of $Y_r$ at $r=25,50,100$ are $0.524$, $0.487$ and $0.464$, each with standard error about $0.002$, the medians $0.461$, $0.427$ and $0.407$, and the largest values $2.59$, $2.29$ and $2.43$ (\cref{fig:tail,fig:quant}). Single clusters wander over a wide range of ratios as $r$ grows (\cref{fig:paths}). Over these radii $\log\log r$ only changes from about $1.2$ to $1.5$, so the simulations cannot distinguish the normalization $r^2$ from $r^2\log\log r$.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Resistance balls from above.} Is $\limsup V(r)/(r^2\log\log r)$ finite? Our upper bound controls the intrinsic ball through shortest path trees. A resistance ball of radius $r$ may contain vertices at graph distance much larger than $r$, and \cref{lem:upper} says nothing about them; one would need a lower bound $R(0,y)\ge cD(0,y)$ for most vertices, for instance through pivotal bonds as in \cite[Section 2]{KN}.
+\item \emph{Lower fluctuations.} Do there exist infinitely many $r$ with $|B(r)|\le r^2/(\log\log r)^{\gamma}$ for some $\gamma>0$, and does Assumption B(2) of \cite{FHK} hold? The moment method of \cref{lem:lower} gives lower bounds on the probability of a large volume only; a small ball requires excluding branches, for which the tree construction gives no estimate.
+\item \emph{Sharp constants.} Is there $\omega>0$ such that $\log\nu(|B(r)|\ge tr^2)$, in the limit $r\to\infty$, is $-(\omega+o(1))t$ as $t\to\infty$, and is $\lambda=1/\omega$? The constants in \cref{lem:realize} come from a conditional union bound and are far from optimal. Sharp moment asymptotics would presumably come from the scaling limit of \cite{BRH}, uniformly in the number of marked points.
+\item \emph{Dimensions $7$ and $8$.} For spread-out percolation with $6<d\le8$ the two-point bounds \eqref{eq:two} and the upper bound of \cref{lem:upper} hold, but the intersection estimate \eqref{eq:meet} no longer decays. One needs a better bound for the probability that two conditioned clusters meet, or a way to use only disjointness of the backbone paths.
+\item \emph{Heat kernel from below.} Is $\liminf t^{2/3}(\log\log t)^{1/3}p_t(0,0)>0$? \cref{lem:heat} gives upper bounds on $p_t(0,0)$ only. A matching lower bound at all large times needs the upper bound on $V(r)$ of the first problem, which we do not have.
+\item \emph{Two dimensions.} Fan, Huang and Kumagai ask the same questions for $d=2$. Neither \eqref{eq:two} nor the independence of distinct clusters used in \cref{lem:realize} is available there, and a different construction is needed.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proofs use no computation. The source of this paper, the simulation program \texttt{sim.c}, the script \texttt{figures.py} behind \cref{fig:tail,fig:quant,fig:paths} and the recorded ball volumes are at \url{https://github.com/yspennstate/iic-volume-fluctuations}. The research project in which this work was done uses Math Brain (\url{https://github.com/yspennstate/math-brain-public}).
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks Zherui Fan, Lu-Jing Huang and Takashi Kumagai, whose paper raises the question treated here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the question of Fan, Huang and Kumagai~\cite{FHK} on volume fluctuations of the IIC was taken, and directed the work of the agents. The work was done in December 2026.
+
+Known before this work are the order $r^2$ of the intrinsic volume and of its mean, due to Kozma and Nachmias~\cite{KN} and Cames van Batenburg~\cite{CvB}; the construction of the IIC by van der Hofstad and J\'arai~\cite{vdHJ} and Chatterjee, Chinmay, Hanson and Sosoe~\cite{CCHS}; the two-point estimates of Hara, Fitzner, van der Hofstad and Slade~\cite{Hara,FvdH,HvdHS}; and the factorization of connection probabilities between distinct clusters of Blanc-Renaudie and Hutchcroft~\cite{BRH}. \cref{thm:tails,thm:iterated,cor:resistance} and the arguments of \cref{sec:zeroone,sec:upper,sec:realize,sec:balanced,sec:marked,sec:iterated} which prove them are the contribution of this paper, and use classical tools including the BK inequality and a conditional union bound. \cref{cor:heat} follows from \cref{thm:iterated} by \cite[Theorem 2.3(1)]{FHK}; the proof given in \cref{sec:heat} is the classical resistance argument.
+
+Two agents had separate roles. An OpenAI Codex agent developed a first proof, for nearest-neighbor percolation, and wrote it out. A Claude (Anthropic) agent (Claude Sonnet 5.6) then read that proof as a hostile referee and checked every step again, searched the literature, extended the statements to spread-out percolation, added the heat kernel section, ran the simulations, drew the figures, compared the bibliography with the records of arXiv and Crossref, and drafted the manuscript. The statements quoted from \cite{BJKS,BRH,CCHS,CvB,FHK,KN,MM} were compared with the arXiv versions of those works. The checks of the proofs are readings by AI agents, not a formal verification, and no proof assistant was used.
+
+All statements in \cref{sec:intro,sec:setting,sec:zeroone,sec:upper,sec:realize,sec:balanced,sec:marked,sec:iterated,sec:heat} are proved above or cited. The simulations in \cref{sec:numerics} use floating-point arithmetic and pseudorandom numbers; they illustrate the results and enter no proof. The questions of \cref{sec:open} are open. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN} M.~Aizenman and C.~M.~Newman, \emph{Tree graph inequalities and critical behavior in percolation models}, J. Stat. Phys. \textbf{36} (1984), 107--143.
+
+\bibitem{AO} S.~Alexander and R.~Orbach, \emph{Density of states on fractals: ``fractons''}, J. Physique Lett. \textbf{43} (1982), 625--631.
+
+\bibitem{BCK05} M.~T.~Barlow, T.~Coulhon and T.~Kumagai, \emph{Characterization of sub-Gaussian heat kernel estimates on strongly recurrent graphs}, Comm. Pure Appl. Math. \textbf{58} (2005), 1642--1677.
+
+\bibitem{BCK} M.~T.~Barlow, D.~A.~Croydon and T.~Kumagai, \emph{Subsequential scaling limits of simple random walk on the two-dimensional uniform spanning tree}, Ann. Probab. \textbf{45} (2017), 4--55.
+
+\bibitem{BJKS} M.~T.~Barlow, A.~A.~J\'arai, T.~Kumagai and G.~Slade, \emph{Random walk on the incipient infinite cluster for oriented percolation in high dimensions}, Comm. Math. Phys. \textbf{278} (2008), 385--431.
+
+\bibitem{BK06} M.~T.~Barlow and T.~Kumagai, \emph{Random walk on the incipient infinite cluster on trees}, Illinois J. Math. \textbf{50} (2006), 33--65.
+
+\bibitem{BRH} A.~Blanc-Renaudie and T.~Hutchcroft, \emph{Super-Brownian limits and the $k$-point function for high-dimensional percolation}, \url{https://arxiv.org/abs/2607.22387}.
+
+\bibitem{CCF} M.~Cabezas, D.~Croydon and A.~Fribergh, \emph{Scaling limits of random walks on critical percolation clusters}, \url{https://arxiv.org/abs/2612.14042}.
+
+\bibitem{CvB} W.~P.~S.~Cames van Batenburg, \emph{The dimension of the incipient infinite cluster}, Electron. Commun. Probab. \textbf{20} (2015), 1--10.
+
+\bibitem{CCHS} S.~Chatterjee, P.~Chinmay, J.~Hanson and P.~Sosoe, \emph{Robust construction of the incipient infinite cluster in high dimensional critical percolation}, \url{https://arxiv.org/abs/2502.10882}.
+
+\bibitem{CK08} D.~Croydon and T.~Kumagai, \emph{Random walks on Galton-Watson trees with infinite variance offspring distribution conditioned to survive}, Electron. J. Probab. \textbf{13} (2008), 1419--1441.
+
+\bibitem{EL75} P.~Erd\H os and L.~Lov\'asz, \emph{Problems and results on $3$-chromatic hypergraphs and some related questions}, in: Infinite and Finite Sets, Colloq. Math. Soc. J\'anos Bolyai \textbf{10}, North-Holland, 1975, 609--627.
+
+\bibitem{FHK} Z.~Fan, L.-J.~Huang and T.~Kumagai, \emph{Fluctuations of heat kernels and exit times on random graphs and application to the critical long-range percolation}, \url{https://arxiv.org/abs/2611.09427}.
+
+\bibitem{FvdH} R.~Fitzner and R.~van der Hofstad, \emph{Mean-field behavior for nearest-neighbor percolation in $d>10$}, Electron. J. Probab. \textbf{22} (2017), paper no.~43.
+
+\bibitem{Hara} T.~Hara, \emph{Decay of correlations in nearest-neighbor self-avoiding walk, percolation, lattice trees and animals}, Ann. Probab. \textbf{36} (2008), 530--593.
+
+\bibitem{HS90} T.~Hara and G.~Slade, \emph{Mean-field critical behaviour for percolation in high dimensions}, Comm. Math. Phys. \textbf{128} (1990), 333--391.
+
+\bibitem{HvdHS} T.~Hara, R.~van der Hofstad and G.~Slade, \emph{Critical two-point functions and the lace expansion for spread-out high-dimensional percolation and related models}, Ann. Probab. \textbf{31} (2003), 349--408.
+
+\bibitem{HHH} M.~Heydenreich, R.~van der Hofstad and T.~Hulshof, \emph{Random walk on the high-dimensional IIC}, Comm. Math. Phys. \textbf{329} (2014), 57--115.
+
+\bibitem{HvdH-book} M.~Heydenreich and R.~van der Hofstad, \emph{Progress in high-dimensional percolation and random graphs}, CRM Short Courses, Springer, 2017.
+
+\bibitem{vdHJ} R.~van der Hofstad and A.~A.~J\'arai, \emph{The incipient infinite cluster for high-dimensional unoriented percolation}, J. Stat. Phys. \textbf{114} (2004), 625--663.
+
+\bibitem{Kesten} H.~Kesten, \emph{The incipient infinite cluster in two-dimensional percolation}, Probab. Theory Related Fields \textbf{73} (1986), 369--394.
+
+\bibitem{KN} G.~Kozma and A.~Nachmias, \emph{The Alexander-Orbach conjecture holds in high dimensions}, Invent. Math. \textbf{178} (2009), 635--654.
+
+\bibitem{KM08} T.~Kumagai and J.~Misumi, \emph{Heat kernel estimates for strongly recurrent random walk on random media}, J. Theoret. Probab. \textbf{21} (2008), 910--935.
+
+\bibitem{MM} S.~Mertens and C.~Moore, \emph{Percolation thresholds and Fisher exponents in hypercubic lattices}, Phys. Rev. E \textbf{98} (2018), 022120.
+
+\bibitem{Sap} A.~Sapozhnikov, \emph{Upper bound on the expected size of the intrinsic ball}, Electron. Commun. Probab. \textbf{15} (2010), 297--298.
+
+\bibitem{vdBK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), 556--569.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$B(r)$, $|B(r)|$ & Vertices within graph distance $r$ of $0$ in $C(0)$, and their number & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:Br]{p.~\pageref*{nt:Br}}}\\
+$\nu$, IIC & Law of the incipient infinite cluster & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}}\\
+$\lambda$ & Value of the limsup of $|B(r)|/(r^2\log\log r)$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}}\\
+$V(r)$ & Degree volume of the resistance ball of radius $r$ & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+$d$, $\Lambda$, $\norm{\cdot}$ & Dimension, range of the bonds, maximum norm & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}}\\
+$\PP_p$, $p_c$, $\PP$ & Percolation law, critical density, critical law & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}}\\
+$C(v)$, $a\con b$, $D(a,b)$ & Open cluster, open connection, graph distance & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}}\\
+$Q_s$, $\br u$ & Box of radius $s$, and $1+\norm u$ & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}}\\
+$\tau(u)$ & Two-point function & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}}\\
+$\tau_r(u)$ & Two-point function with open paths of length at most $r$ & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:taur2]{p.~\pageref*{nt:taur2}}}\\
+$\PP^x$, $\EE^x$ & Law and expectation conditioned on $0\con x$ & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:Px]{p.~\pageref*{nt:Px}}}\\
+$U$, $\Phi$ & Target and forbidden sets of the robust construction & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:robust]{p.~\pageref*{nt:robust}}}\\
+$g$, $M_g$ & Normalization and the corresponding limsup & \mbox{\cref{sec:zeroone}} & Sec.~\ref*{sec:zeroone}, \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}}\\
+$\ell$, $H$, $S_\ell$ & Box radius, exterior graph and its boundary vertices & \mbox{\cref{sec:zeroone}} & Sec.~\ref*{sec:zeroone}, \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+$K_x$, $K$ & Exterior cluster of $x$ and infinite exterior cluster & \mbox{\cref{sec:zeroone}} & Sec.~\ref*{sec:zeroone}, \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+$\epsilon_\ell(F)$ & Error in the robust construction at radius $\ell$ & \mbox{\cref{sec:zeroone}} & Sec.~\ref*{sec:zeroone}, \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$o$, $D_K$, $Z^K_r$ & Reference vertex, distance and ball size inside $K$ & \mbox{\cref{sec:zeroone}} & Sec.~\ref*{sec:zeroone}, \mbox{\hyperref[nt:o]{p.~\pageref*{nt:o}}}\\
+$\pi_{ab}$ & Law of the cluster conditioned on $a$ being joined to $b$ & \mbox{\cref{sec:upper}} & Sec.~\ref*{sec:upper}, \mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}}\\
+$h_{ab}$ & Bound on the probability that this cluster contains a given vertex & \mbox{\cref{sec:upper}} & Sec.~\ref*{sec:upper}, \mbox{\hyperref[nt:hab2]{p.~\pageref*{nt:hab2}}}\\
+$\EE_\nu$ & Expectation for $\nu$ & \mbox{\cref{sec:upper}} & Sec.~\ref*{sec:upper}, \mbox{\hyperref[nt:Enu]{p.~\pageref*{nt:Enu}}}\\
+$T$, $E(T)$, $k$ & Labelled tree, its links, number of nodes of degree three & \mbox{\cref{sec:realize}} & Sec.~\ref*{sec:realize}, \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+$u_e$, $v_e$ & Lattice vertices at the ends of link $e$; centers are the images of the nodes of degree three & \mbox{\cref{sec:realize}} & Sec.~\ref*{sec:realize}, \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+$A$, $\beta$, $\Delta_0(k)$ & Path length constant, realization constant, threshold for the separation & \mbox{\cref{sec:realize}} & Sec.~\ref*{sec:realize}, \mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\
+$\Delta$ & Least distance between two of the vertices & \mbox{\cref{sec:realize}} & Sec.~\ref*{sec:realize}, \mbox{\hyperref[nt:Delta]{p.~\pageref*{nt:Delta}}}\\
+$L$, $a_e$, $b_e$, $S_e$ & Segment length, shifted endpoints, segments without centers & \mbox{\cref{sec:realize}} & Sec.~\ref*{sec:realize}, \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$J_e$, $A_0$ & Independent cluster of link $e$ and its length constant & \mbox{\cref{sec:realize}} & Sec.~\ref*{sec:realize}, \mbox{\hyperref[nt:Je]{p.~\pageref*{nt:Je}}}\\
+$\vartheta$ & Bound on the conditional probability of a failure & \mbox{\cref{sec:realize}} & Sec.~\ref*{sec:realize}, \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+$c_*$ & Lower moment constant & \mbox{\cref{sec:balanced}} & Sec.~\ref*{sec:balanced}, \mbox{\hyperref[nt:cstar]{p.~\pageref*{nt:cstar}}}\\
+$w$, $y_1,\dots,y_k$, $x$ & Node next to $0$, the leaves, the far vertex & \mbox{\cref{sec:balanced}} & Sec.~\ref*{sec:balanced}, \mbox{\hyperref[nt:tree]{p.~\pageref*{nt:tree}}}\\
+$m$ & Height of the binary tree & \mbox{\cref{sec:balanced}} & Sec.~\ref*{sec:balanced}, \mbox{\hyperref[nt:mheight]{p.~\pageref*{nt:mheight}}}\\
+$h$ & Height of a node above its leaves & \mbox{\cref{sec:balanced}} & Sec.~\ref*{sec:balanced}, \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+$N$, $A_1$ & Placement scale and branch length constant & \mbox{\cref{sec:balanced}} & Sec.~\ref*{sec:balanced}, \mbox{\hyperref[nt:A1]{p.~\pageref*{nt:A1}}}\\
+$Y_r$ & Ratio $|B(r)|/r^2$ & \mbox{\cref{sec:balanced}} & Sec.~\ref*{sec:balanced}, \mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}}\\
+$C_1$ & Upper moment constant & \mbox{\cref{sec:balanced}} & Sec.~\ref*{sec:balanced}, \mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}}\\
+$\mathcal F_s$ & Events determined by $|B(0)|,\dots,|B(s)|$ & \mbox{\cref{sec:marked}} & Sec.~\ref*{sec:marked}, \mbox{\hyperref[nt:Fs]{p.~\pageref*{nt:Fs}}}\\
+$\mathfrak m_n(F)$ & Critical mass of marks within distance $n$ on $F$ & \mbox{\cref{sec:marked}} & Sec.~\ref*{sec:marked}, \mbox{\hyperref[nt:mass]{p.~\pageref*{nt:mass}}}\\
+$z$, $W$, $\mathbb Q_{n,F}$ & Mark, marked cluster and their law & \mbox{\cref{sec:marked}} & Sec.~\ref*{sec:marked}, \mbox{\hyperref[nt:Qn]{p.~\pageref*{nt:Qn}}}\\
+$\kappa$, $b_0$, $\eta$, $C_2$ & Radius factor, mixed moment constant, early radius fraction, separation constant & \mbox{\cref{sec:marked}} & Sec.~\ref*{sec:marked}, \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\
+$e_1$, $e_0$ & First coordinate vector and the link from $0$ to $w$ & \mbox{\cref{sec:marked}} & Sec.~\ref*{sec:marked}, \mbox{\hyperref[nt:e1]{p.~\pageref*{nt:e1}}}\\
+$\rho$ & The radius $\sqrt N-2L$ used when the failure probabilities are bounded & \mbox{\cref{sec:marked}} & Sec.~\ref*{sec:marked}, \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$m_z$, $\sigma_z$ & Mass and success probability at mark $z$ & \mbox{\cref{sec:marked}} & Sec.~\ref*{sec:marked}, \mbox{\hyperref[nt:mz]{p.~\pageref*{nt:mz}}}\\
+$C_3$, $J$, $N_i$, $r_i$, $k_i$, $\alpha$ & Joint tail constant, scales, moment orders & \mbox{\cref{sec:iterated}} & Sec.~\ref*{sec:iterated}, \mbox{\hyperref[nt:Cthree]{p.~\pageref*{nt:Cthree}}}\\
+$E_i$, $F_i$, $i_0$ & Large ball at scale $i$, none earlier since $i_0$ & \mbox{\cref{sec:iterated}} & Sec.~\ref*{sec:iterated}, \mbox{\hyperref[nt:Ei]{p.~\pageref*{nt:Ei}}}\\
+$R(0,y)$ & Effective resistance in $C(0)$ & \mbox{\cref{sec:iterated}} & Sec.~\ref*{sec:iterated}, \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$h_1$, $d_f$ & Volume multiplier and volume exponent of Assumption B(1) & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:hone]{p.~\pageref*{nt:hone}}}\\
+$X$, $\mu$, $p_t$, $P_x$ & Random walk, degree measure, heat kernel, walk law & \mbox{\cref{sec:heat}} & Sec.~\ref*{sec:heat}, \mbox{\hyperref[nt:walk]{p.~\pageref*{nt:walk}}}\\
+$\Gamma_r$ & Finite set of vertices of small resistance & \mbox{\cref{sec:heat}} & Sec.~\ref*{sec:heat}, \mbox{\hyperref[nt:Ar]{p.~\pageref*{nt:Ar}}}\\
+$\mathcal E$ & Dirichlet form & \mbox{\cref{sec:heat}} & Sec.~\ref*{sec:heat}, \mbox{\hyperref[nt:Eform]{p.~\pageref*{nt:Eform}}}\\
+$\chi$ & Spectral measure & \mbox{\cref{sec:heat}} & Sec.~\ref*{sec:heat}, \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$t$ & The time $r\mu(\Gamma_r)$ at which the heat kernel is bounded & \mbox{\cref{sec:heat}} & Sec.~\ref*{sec:heat}, \mbox{\hyperref[nt:theat]{p.~\pageref*{nt:theat}}}\\
+$C_\star$ & Constant in the heat kernel bound & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:Cstar]{p.~\pageref*{nt:Cstar}}}\\
+$c$, $C$ & Positive constants depending only on $d$ and the bonds & \mbox{\cref{sec:setting}} & Sec.~\ref*{sec:setting}, \mbox{\hyperref[nt:lattice]{p.~\pageref*{nt:lattice}}}\\
+\end{longtable}
+
+\end{document}
